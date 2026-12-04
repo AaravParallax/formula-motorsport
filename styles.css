@@ -13,3 +13,89 @@
   color: #d62e24;
   font-weight: 700;
 }
+
+
+/* =========================================
+   FORMULA — CINEMATIC MOTION SYSTEM
+   ========================================= */
+
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  z-index: 999;
+  background: var(--red);
+  transform: scaleX(0);
+  transform-origin: left center;
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* Editorial interaction refinements */
+
+.section-label span,
+.hero-meta,
+.hero-issue {
+  transition: color 0.35s ease;
+}
+
+.machine-tabs button {
+  transition:
+    color 0.35s ease,
+    padding-left 0.35s cubic-bezier(.2,.8,.2,1);
+}
+
+.timeline-trigger {
+  transition: padding-left 0.4s cubic-bezier(.2,.8,.2,1);
+}
+
+.timeline-trigger:hover {
+  padding-left: 12px;
+}
+
+.source-list a {
+  transition:
+    color 0.35s ease,
+    padding-left 0.35s cubic-bezier(.2,.8,.2,1);
+}
+
+.source-list a:hover {
+  padding-left: 10px;
+}
+
+/* Image and scene depth */
+
+.machine-visual {
+  will-change: transform, clip-path;
+  transform-origin: center center;
+}
+
+.machine-visual canvas {
+  display: block;
+}
+
+/* Refined navigation interaction */
+
+.menu-panel a {
+  transition:
+    color 0.3s ease,
+    padding-left 0.3s ease;
+}
+
+.menu-panel a:hover {
+  padding-left: 9px;
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-progress {
+    display: none;
+  }
+
+  .machine-visual {
+    transform: none !important;
+  }
+}
