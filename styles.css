@@ -99,3 +99,65 @@
     transform: none !important;
   }
 }
+
+/* =====================================
+   FORMULA — PINNED ENGINEERING SEQUENCE
+   ===================================== */
+
+.machine-grid {
+  position: relative;
+  will-change: transform;
+}
+
+.machine-scroll-state {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 15px;
+  margin-top: 14px;
+  border-top: 1px solid var(--line);
+  font-family: var(--mono);
+  font-size: 8px;
+  letter-spacing: 0.13em;
+  color: var(--muted);
+}
+
+.machine-scroll-state span:last-child {
+  color: var(--red);
+}
+
+.machine-detail {
+  animation: machine-detail-enter 0.55s cubic-bezier(.2,.75,.25,1) both;
+}
+
+@keyframes machine-detail-enter {
+  from {
+    opacity: 0;
+    transform: translateY(13px);
+    clip-path: inset(0 0 20% 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+.machine-tabs button.active {
+  color: var(--red);
+  border-left: 2px solid var(--red);
+  padding-left: 10px;
+}
+
+@media (max-width: 900px) {
+  .machine-grid {
+    will-change: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .machine-detail {
+    animation: none;
+  }
+}
