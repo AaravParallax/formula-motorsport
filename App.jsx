@@ -386,17 +386,6 @@ export default function App() {
         }
       );
 
-      // SUBTLE MACHINE PARALLAX
-      gsap.to('.machine-visual', {
-        yPercent: -5,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: '.machine-section',
-          start: 'top bottom',
-          end: 'bottom top',
-          scrub: 1
-        }
-      });
 
       // ENGINEERING DIAGRAM REVEAL
       gsap.fromTo(
