@@ -44,15 +44,120 @@ const sources = [
 
 function SectionLabel({ children, number }) { return <div className="section-label"><span>{number}</span><span>{children}</span></div>; }
 
+
 function Header() {
   const [open, setOpen] = useState(false);
-  const links = [['01','Overview','#overview'],['02','Engineering','#engineering'],['03','History','#history'],['04','Glossary','#glossary'],['05','Sources','#sources']];
-  return <header className="site-header">
-    <a className="wordmark" href="#top" aria-label="Formula home">F<span>/</span></a>
-    <div className="header-center"><span>AN INDEPENDENT JOURNAL</span><span className="header-rule"/><span>EST. MMXXVI</span></div>
-    <button className="menu-toggle" onClick={() => setOpen(v => !v)} aria-expanded={open} aria-label={open ? 'Close navigation' : 'Open navigation'}>{open ? <X size={19}/> : <Menu size={19}/>}<span>{open ? 'CLOSE' : 'INDEX'}</span></button>
-    {open && <nav className="menu-panel" aria-label="Main navigation">{links.map(([n,label,href]) => <a key={n} href={href} onClick={() => setOpen(false)}><span>{n}</span>{label}<ArrowUpRight size={16}/></a>)}</nav>}
-  </header>;
+  const menuRef = useRef(null);
+
+  const links = [
+    ['01', 'Overview', '#overview', 'THE OPENING'],
+    ['02', 'The machine', '#machine', 'ENGINEERING STUDY'],
+    ['03', 'Engineering', '#engineering', 'THE PRINCIPLES'],
+    ['04', 'History', '#history', 'THE ARCHIVE'],
+    ['05', 'Glossary', '#glossary', 'THE LANGUAGE'],
+    ['06', 'Sources', '#sources', 'FURTHER READING']
+  ];
+
+  useEffect(() => {
+    if (!open) return;
+
+    document.body.style.overflow = 'hidden';
+
+    const handleKey = (event) => {
+      if (event.key === 'Escape') setOpen(false);
+    };
+
+    window.addEventListener('keydown', handleKey);
+
+    const items = menuRef.current?.querySelectorAll('.menu-link');
+
+    if (items?.length) {
+      gsap.fromTo(
+        items,
+        { y: 35, opacity: 0, clipPath: 'inset(0 0 100% 0)' },
+        {
+          y: 0,
+          opacity: 1,
+          clipPath: 'inset(0 0 0% 0)',
+          duration: 0.7,
+          stagger: 0.09,
+          ease: 'power4.out',
+          delay: 0.15
+        }
+      );
+    }
+
+    return () => {
+      document.body.style.overflow = '';
+      window.removeEventListener('keydown', handleKey);
+    };
+  }, [open]);
+
+  const closeMenu = () => setOpen(false);
+
+  return (
+    <header className="site-header">
+      <a className="wordmark" href="#top" onClick={closeMenu} aria-label="Formula home">
+        F<span>/</span>
+      </a>
+
+      <div className="header-center">
+        <span>AN INDEPENDENT JOURNAL</span>
+        <span className="header-rule" />
+        <span>EST. MMXXVI</span>
+      </div>
+
+      <button
+        className={`menu-toggle ${open ? 'is-open' : ''}`}
+        onClick={() => setOpen(value => !value)}
+        aria-expanded={open}
+        aria-label={open ? 'Close navigation' : 'Open navigation'}
+      >
+        {open ? <X size={19} /> : <Menu size={19} />}
+        <span>{open ? 'CLOSE' : 'INDEX'}</span>
+      </button>
+
+      {open && (
+        <div className="menu-overlay">
+          <button
+            className="menu-backdrop"
+            onClick={closeMenu}
+            aria-label="Close navigation"
+          />
+
+          <nav className="menu-panel" ref={menuRef} aria-label="Main navigation">
+            <div className="menu-heading">
+              <span>THE FORMULA INDEX</span>
+              <span>VOL. 01 / 2026</span>
+            </div>
+
+            <div className="menu-links">
+              {links.map(([number, label, href, description]) => (
+                <a
+                  className="menu-link"
+                  href={href}
+                  key={number}
+                  onClick={closeMenu}
+                >
+                  <span className="menu-link-number">{number}</span>
+                  <span className="menu-link-main">
+                    <strong>{label}</strong>
+                    <small>{description}</small>
+                  </span>
+                  <ArrowUpRight className="menu-link-arrow" size={23} />
+                </a>
+              ))}
+            </div>
+
+            <div className="menu-footer">
+              <span>PRECISION IN EVERY DETAIL.</span>
+              <span>FORMULA / INDEPENDENT JOURNAL</span>
+            </div>
+          </nav>
+        </div>
+      )}
+    </header>
+  );
 }
 
 function Hero() {
