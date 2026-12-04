@@ -136,7 +136,7 @@ function SourcesSection() {
   return <section className="sources-section section-pad" id="sources"><div className="section-head"><SectionLabel number="05">FURTHER READING</SectionLabel><p className="section-aside">Use primary sources for current regulations and season-specific details.</p></div><div className="sources-layout"><h2>Go beyond<br/><em>the surface.</em></h2><div className="source-list">{sources.map((s,i)=><a key={s.name} href={s.url} target="_blank" rel="noreferrer"><span className="source-number">0{i+1}</span><span className="source-copy"><strong>{s.name}</strong><small>{s.detail}</small></span><ExternalLink size={17}/></a>)}</div></div><p className="source-disclaimer">Editorial note: this journal is an independent educational project and is not affiliated with Formula 1, the FIA, any team or any championship promoter. Technical rules and sporting procedures change; consult the relevant season’s official documents before relying on a regulation detail.</p></section>;
 }
 
-function Footer() { return <footer className="site-footer"><a className="footer-mark" href="#top">F<span>/</span></a><span>AN INDEPENDENT JOURNAL OF MOTORSPORT</span><span>© 2026 / FORMULA</span><a href="#top">BACK TO TOP ↑</a></footer>; }
+function Footer() { return <footer className="site-footer"><a className="footer-mark" href="#top">F<span>/</span></a><span>AN INDEPENDENT JOURNAL OF MOTORSPORT</span><span>© 2026 / FORMULA</span><span className="creator-credit">BY <strong>AARAV RATHOD</strong></span><a href="#top">BACK TO TOP ↑</a></footer>; }
 
 export default function App() {
   useEffect(()=>{
