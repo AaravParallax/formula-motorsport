@@ -76,24 +76,179 @@ function Hero() {
   </section>;
 }
 
+
 function MachineSection() {
   const [view, setView] = useState('exterior');
+  const gridRef = useRef(null);
+  const activeRef = useRef('exterior');
+
   const details = {
-    exterior: { title: 'A complete system', copy: 'The visible form is only the beginning. Under the bodywork, packaging decisions connect cooling, suspension geometry, energy systems and aerodynamic flow.' },
-    aero: { title: 'Air shapes the lap', copy: 'The front wing, floor, sidepod surfaces and rear wing work as one aerodynamic package. Their job is to create useful load while managing drag and stability.' },
-    chassis: { title: 'Structure under stress', copy: 'The survival cell forms the central structural core. Suspension links locate the wheels, while the floor and bodywork must maintain their intended relationship with the track.' }
+    exterior: {
+      title: 'A complete system',
+      copy: 'The visible form is only the beginning. Under the bodywork, packaging decisions connect cooling, suspension geometry, energy systems and aerodynamic flow.',
+      number: '01',
+      label: 'THE COMPLETE MACHINE'
+    },
+    aero: {
+      title: 'Air shapes the lap',
+      copy: 'The front wing, floor, sidepod surfaces and rear wing work as one aerodynamic package. Their job is to create useful load while managing drag and stability.',
+      number: '02',
+      label: 'AERODYNAMIC SYSTEMS'
+    },
+    chassis: {
+      title: 'Structure under stress',
+      copy: 'The survival cell forms the central structural core. Suspension links locate the wheels, while the floor and bodywork must maintain their intended relationship with the track.',
+      number: '03',
+      label: 'CHASSIS ENGINEERING'
+    }
   };
-  return <section className="machine-section section-pad" id="machine">
-    <div className="section-head"><SectionLabel number="01">THE MACHINE</SectionLabel><p className="section-aside">A modern single-seater is a tightly integrated engineering system. Explore its silhouette and the thinking behind it.</p></div>
-    <div className="machine-grid">
-      <div className="machine-copy"><p className="eyebrow">ANATOMY OF A SINGLE-SEATER</p><h2>Speed is<br/><em>engineered.</em></h2><p className="body-copy">Every surface has a job. Every kilogram matters. The car is developed as a system in which airflow, mechanical grip, energy and human control meet.</p>
-        <div className="machine-tabs" role="tablist" aria-label="Car engineering views">{[['exterior','01 / Whole car'],['aero','02 / Aerodynamics'],['chassis','03 / Structure']].map(([id,label]) => <button key={id} role="tab" aria-selected={view===id} className={view===id?'active':''} onClick={() => setView(id)}>{label}<ArrowUpRight size={14}/></button>)}</div>
-        <div className="machine-detail" role="tabpanel"><span>{details[view].title}</span><p>{details[view].copy}</p></div>
+
+  const changeView = (next) => {
+    activeRef.current = next;
+    setView(next);
+  };
+
+  useEffect(() => {
+    const media = gsap.matchMedia();
+
+    media.add(
+      '(min-width: 901px) and (prefers-reduced-motion: no-preference)',
+      () => {
+        const trigger = ScrollTrigger.create({
+          trigger: gridRef.current,
+          start: 'top top+=105',
+          end: '+=1080',
+          pin: gridRef.current,
+          pinSpacing: true,
+          pinType: 'transform',
+          scrub: 0.6,
+          anticipatePin: 1,
+          invalidateOnRefresh: true,
+
+          onUpdate: (self) => {
+            const next =
+              self.progress < 0.34
+                ? 'exterior'
+                : self.progress < 0.67
+                  ? 'aero'
+                  : 'chassis';
+
+            if (activeRef.current !== next) {
+              activeRef.current = next;
+              setView(next);
+            }
+          }
+        });
+
+        return () => trigger.kill();
+      }
+    );
+
+    return () => media.revert();
+  }, []);
+
+  return (
+    <section className="machine-section section-pad" id="machine">
+
+      <div className="section-head">
+        <SectionLabel number="01">THE MACHINE</SectionLabel>
+        <p className="section-aside">
+          A modern single-seater is a tightly integrated engineering
+          system. Explore its silhouette and the thinking behind it.
+        </p>
       </div>
-      <div className="machine-visual"><div className="visual-topline"><span>FIG. 01 / CONCEPT STUDY</span><span>INTERACTIVE MODEL</span></div><Suspense fallback={<div className="scene-fallback">Loading 3D study…</div>}><CarScene/></Suspense><div className="visual-caption"><span>CONCEPTUAL OPEN-WHEEL RACE CAR</span><span>NOT A SPECIFIC TEAM MODEL</span></div><div className="visual-coordinate">45° 26′ 15.6″ N<br/>10° 58′ 03.6″ E</div></div>
-    </div>
-  </section>;
-}
+
+      <div className="machine-grid" ref={gridRef}>
+
+        <div className="machine-copy">
+
+          <p className="eyebrow">
+            ANATOMY OF A SINGLE-SEATER
+          </p>
+
+          <h2>
+            Speed is<br />
+            <em>engineered.</em>
+          </h2>
+
+          <p className="body-copy">
+            Every surface has a job. Every kilogram matters.
+            The car is developed as a system in which airflow,
+            mechanical grip, energy and human control meet.
+          </p>
+
+          <div
+            className="machine-tabs"
+            role="tablist"
+            aria-label="Car engineering views"
+          >
+            {[
+              ['exterior', '01 / Whole car'],
+              ['aero', '02 / Aerodynamics'],
+              ['chassis', '03 / Structure']
+            ].map(([id, label]) => (
+              <button
+                key={id}
+                role="tab"
+                aria-selected={view === id}
+                className={view === id ? 'active' : ''}
+                onClick={() => changeView(id)}
+              >
+                {label}
+                <ArrowUpRight size={14} />
+              </button>
+            ))}
+          </div>
+
+          <div
+            className="machine-detail"
+            role="tabpanel"
+            key={view}
+          >
+            <span>{details[view].title}</span>
+            <p>{details[view].copy}</p>
+          </div>
+
+          <div className="machine-scroll-state">
+            <span>{details[view].label}</span>
+            <span>{details[view].number} / 03</span>
+          </div>
+
+        </div>
+
+        <div className="machine-visual">
+
+          <div className="visual-topline">
+            <span>FIG. 01 / CONCEPT STUDY</span>
+            <span>INTERACTIVE MODEL</span>
+          </div>
+
+          <Suspense
+            fallback={
+              <div className="scene-fallback">
+                Loading 3D study…
+              </div>
+            }
+          >
+            <CarScene />
+          </Suspense>
+
+          <div className="visual-caption">
+            <span>CONCEPTUAL OPEN-WHEEL RACE CAR</span>
+            <span>NOT A SPECIFIC TEAM MODEL</span>
+          </div>
+
+          <div className="visual-coordinate">
+            45° 26′ 15.6″ N<br />
+            10° 58′ 03.6″ E
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+  );
+                }
 
 function EngineeringSection() {
   const [active, setActive] = useState(0);
