@@ -288,7 +288,7 @@ export default function CarScene() {
               snap={{ mass: 2, tension: 160 }}
               rotation={[0, -0.2, 0]}
               polar={[-0.2, 0.2]}
-              azimuth={[-0.85, 0.85]}
+              azimuth={[-Math.PI, Math.PI]}
               config={{ mass: 2, tension: 180 }}
             >
               <RaceCar />
