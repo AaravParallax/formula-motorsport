@@ -3,6 +3,7 @@ import { ArrowDownRight, ArrowUpRight, Menu, X, Search, ChevronDown, ExternalLin
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import CarScene from './CarScene.jsx';
+import CircuitLab from './CircuitLab.jsx';
 
 gsap.registerPlugin(ScrollTrigger);
 
