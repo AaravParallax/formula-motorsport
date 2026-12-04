@@ -139,12 +139,212 @@ function SourcesSection() {
 function Footer() { return <footer className="site-footer"><a className="footer-mark" href="#top">F<span>/</span></a><span>AN INDEPENDENT JOURNAL OF MOTORSPORT</span><span>© 2026 / FORMULA</span><span className="creator-credit">BY <strong>AARAV RATHOD</strong></span><a href="#top">BACK TO TOP ↑</a></footer>; }
 
 export default function App() {
-  useEffect(()=>{
-    const ctx=gsap.context(()=>{
-      gsap.utils.toArray('.section-head, .engineering-intro, .history-title, .glossary-head, .sources-layout').forEach(el=>gsap.from(el,{y:34,opacity:0,duration:0.85,ease:'power2.out',scrollTrigger:{trigger:el,start:'top 86%',once:true}}));
-      gsap.utils.toArray('.timeline-item, .glossary-row').forEach((el,i)=>gsap.from(el,{x:18,opacity:0,duration:0.55,delay:(i%5)*0.035,ease:'power2.out',scrollTrigger:{trigger:el,start:'top 94%',once:true}}));
+  const progressRef = useRef(null);
+
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return;
+    }
+
+    const ctx = gsap.context(() => {
+      // GLOBAL READING PROGRESS
+      gsap.fromTo(
+        progressRef.current,
+        { scaleX: 0 },
+        {
+          scaleX: 1,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: document.documentElement,
+            start: 'top top',
+            end: 'bottom bottom',
+            scrub: 0.25
+          }
+        }
+      );
+
+      // SECTION HEADER CHOREOGRAPHY
+      gsap.utils.toArray('.section-head').forEach((el) => {
+        gsap.fromTo(
+          el,
+          {
+            y: 45,
+            autoAlpha: 0,
+            clipPath: 'inset(0 0 35% 0)'
+          },
+          {
+            y: 0,
+            autoAlpha: 1,
+            clipPath: 'inset(0 0 0% 0)',
+            duration: 1.15,
+            ease: 'power4.out',
+            scrollTrigger: {
+              trigger: el,
+              start: 'top 87%',
+              once: true
+            }
+          }
+        );
+      });
+
+      // EDITORIAL TITLE REVEALS
+      gsap.utils.toArray(
+        '.engineering-intro h2, .history-title h2, .glossary-head h2, .sources-layout h2'
+      ).forEach((el) => {
+        gsap.fromTo(
+          el,
+          { y: 55, skewY: 2, autoAlpha: 0 },
+          {
+            y: 0,
+            skewY: 0,
+            autoAlpha: 1,
+            duration: 1.1,
+            ease: 'power4.out',
+            scrollTrigger: {
+              trigger: el,
+              start: 'top 88%',
+              once: true
+            }
+          }
+        );
+      });
+
+      // MACHINE VISUAL ENTRANCE
+      gsap.fromTo(
+        '.machine-visual',
+        {
+          y: 65,
+          scale: 0.94,
+          clipPath: 'inset(8% 8% 8% 8%)'
+        },
+        {
+          y: 0,
+          scale: 1,
+          clipPath: 'inset(0% 0% 0% 0%)',
+          duration: 1.4,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: '.machine-visual',
+            start: 'top 85%',
+            once: true
+          }
+        }
+      );
+
+      // SUBTLE MACHINE PARALLAX
+      gsap.to('.machine-visual', {
+        yPercent: -5,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: '.machine-section',
+          start: 'top bottom',
+          end: 'bottom top',
+          scrub: 1
+        }
+      });
+
+      // ENGINEERING DIAGRAM REVEAL
+      gsap.fromTo(
+        '.engineering-diagram svg',
+        { scale: 0.9, autoAlpha: 0, rotate: -2 },
+        {
+          scale: 1,
+          autoAlpha: 1,
+          rotate: 0,
+          duration: 1.1,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: '.engineering-diagram',
+            start: 'top 82%',
+            once: true
+          }
+        }
+      );
+
+      // TIMELINE SEQUENCE
+      gsap.utils.toArray('.timeline-item').forEach((el, i) => {
+        gsap.fromTo(
+          el,
+          { x: 35, autoAlpha: 0 },
+          {
+            x: 0,
+            autoAlpha: 1,
+            duration: 0.8,
+            delay: (i % 3) * 0.08,
+            ease: 'power3.out',
+            scrollTrigger: {
+              trigger: el,
+              start: 'top 92%',
+              once: true
+            }
+          }
+        );
+      });
+
+      // GLOSSARY EDITORIAL CASCADE
+      gsap.utils.toArray('.glossary-row').forEach((el, i) => {
+        gsap.fromTo(
+          el,
+          { x: 28, autoAlpha: 0 },
+          {
+            x: 0,
+            autoAlpha: 1,
+            duration: 0.65,
+            delay: (i % 4) * 0.055,
+            ease: 'power2.out',
+            scrollTrigger: {
+              trigger: el,
+              start: 'top 94%',
+              once: true
+            }
+          }
+        );
+      });
+
+      // SOURCE LINKS
+      gsap.fromTo(
+        '.source-list a',
+        { x: 30, autoAlpha: 0 },
+        {
+          x: 0,
+          autoAlpha: 1,
+          duration: 0.8,
+          stagger: 0.13,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: '.source-list',
+            start: 'top 85%',
+            once: true
+          }
+        }
+      );
+
     });
-    return ()=>ctx.revert();
-  },[]);
-  return <div id="top" className="site-shell"><Header/><main><Hero/><MachineSection/><EngineeringSection/><HistorySection/><GlossarySection/><SourcesSection/></main><Footer/></div>;
-}
+
+    return () => ctx.revert();
+  }, []);
+
+  return (
+    <div id="top" className="site-shell">
+      <div
+        className="scroll-progress"
+        ref={progressRef}
+        aria-hidden="true"
+      />
+
+      <Header />
+
+      <main>
+        <Hero />
+        <MachineSection />
+        <EngineeringSection />
+        <HistorySection />
+        <GlossarySection />
+        <SourcesSection />
+      </main>
+
+      <Footer />
+    </div>
+  );
+          }
+
