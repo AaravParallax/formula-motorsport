@@ -57,8 +57,9 @@ function Header() {
   ['03', 'Engineering', '#engineering', 'THE PRINCIPLES'],
   ['04', 'The story', '#story', '75 YEARS OF FORMULA ONE'],
   ['05', 'History', '#history', 'THE ARCHIVE'],
-  ['06', 'Glossary', '#glossary', 'THE LANGUAGE'],
-  ['07', 'Sources', '#sources', 'FURTHER READING']
+  ['06', 'Strategy lab', '#strategy', 'RACE ENGINEERING'],
+  ['07', 'Glossary', '#glossary', 'THE LANGUAGE'],
+  ['08', 'Sources', '#sources', 'FURTHER READING']
 ];
 
   useEffect(() => {
@@ -762,6 +763,7 @@ export default function App() {
         <EngineeringSection />
         <F1Story />
         <HistorySection />
+        <StrategyLab />
         <GlossarySection />
         <SourcesSection />
       </main>
