@@ -2092,3 +2092,219 @@ button {
     transition: none !important;
   }
 }
+
+/* =========================================
+   FORMULA — RACE STRATEGY LAB
+========================================= */
+
+.strategy-lab {
+  background: #dedbd3;
+  color: #20231f;
+  position: relative;
+  overflow: hidden;
+}
+
+.strategy-heading {
+  display: grid;
+  grid-template-columns: 1fr 0.55fr;
+  gap: 8%;
+  align-items: end;
+  margin: 100px 0 75px;
+}
+
+.strategy-heading h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(4rem, 8vw, 8rem);
+  line-height: .88;
+  letter-spacing: -.075em;
+  font-weight: 400;
+  margin: 25px 0 0;
+}
+
+.strategy-heading h2 em {
+  color: #bd3028;
+  font-weight: 400;
+}
+
+.strategy-heading > p {
+  max-width: 390px;
+  font-size: 14px;
+  line-height: 1.9;
+  color: #66675f;
+}
+
+.strategy-layout {
+  display: grid;
+  grid-template-columns: .8fr 1.2fr;
+  border-top: 1px solid #aaa79e;
+  border-bottom: 1px solid #aaa79e;
+}
+
+.strategy-controls {
+  padding: 45px 8% 45px 0;
+  border-right: 1px solid #aaa79e;
+}
+
+.strategy-controls label {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  margin: 34px 0 16px;
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: .08em;
+}
+
+.strategy-controls label strong {
+  font-weight: 500;
+  color: #bd3028;
+  text-align: right;
+}
+
+.strategy-controls input[type="range"] {
+  width: 100%;
+  accent-color: #bd3028;
+  cursor: pointer;
+}
+
+.strategy-reset {
+  margin-top: 45px;
+  padding: 14px 18px;
+  border: 1px solid #8f8c83;
+  background: transparent;
+  color: #292b26;
+  font: 10px 'DM Mono', monospace;
+  letter-spacing: .1em;
+  cursor: pointer;
+  transition: background .25s, color .25s;
+}
+
+.strategy-reset:hover {
+  background: #242722;
+  color: #f0ede5;
+}
+
+.strategy-results {
+  padding: 35px 0 35px 8%;
+}
+
+.strategy-result-top,
+.strategy-stint > span {
+  display: flex;
+  justify-content: space-between;
+  font: 10px 'DM Mono', monospace;
+  letter-spacing: .1em;
+  color: #77776e;
+}
+
+.strategy-winner {
+  padding: 65px 0 55px;
+  border-bottom: 1px solid #aaa79e;
+}
+
+.strategy-winner > span {
+  font: 10px 'DM Mono', monospace;
+  letter-spacing: .12em;
+  color: #77776e;
+}
+
+.strategy-winner h3 {
+  font: 400 clamp(3rem, 7vw, 6.5rem) 'Playfair Display', serif;
+  letter-spacing: -.07em;
+  margin: 18px 0 5px;
+  color: #bd3028;
+}
+
+.strategy-winner p {
+  font-size: 13px;
+  color: #65665e;
+}
+
+.strategy-comparison {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 35px 0;
+  border-bottom: 1px solid #aaa79e;
+  gap: 20px;
+}
+
+.strategy-comparison > div {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.strategy-comparison span,
+.strategy-comparison small {
+  font: 10px 'DM Mono', monospace;
+  color: #77776e;
+}
+
+.strategy-comparison strong {
+  font: 400 clamp(1.8rem, 3vw, 3rem) 'Playfair Display', serif;
+}
+
+.strategy-stint {
+  padding: 35px 0 20px;
+}
+
+.strategy-stint > div {
+  display: flex;
+  height: 12px;
+  gap: 4px;
+  margin: 22px 0 12px;
+}
+
+.strategy-stint i {
+  background: #bd3028;
+  display: block;
+}
+
+.strategy-stint i + i {
+  background: #77776e;
+}
+
+.strategy-stint small {
+  font: 10px 'DM Mono', monospace;
+  color: #77776e;
+}
+
+.strategy-note {
+  font-size: 11px;
+  line-height: 1.8;
+  color: #77776e;
+  max-width: 470px;
+  margin-top: 35px;
+}
+
+@media (max-width: 800px) {
+  .strategy-heading,
+  .strategy-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .strategy-heading {
+    gap: 25px;
+    margin: 65px 0 45px;
+  }
+
+  .strategy-controls {
+    padding: 30px 0;
+    border-right: 0;
+    border-bottom: 1px solid #aaa79e;
+  }
+
+  .strategy-results {
+    padding: 35px 0;
+  }
+
+  .strategy-winner {
+    padding: 45px 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .strategy-reset {
+    transition: none;
+  }
+}
