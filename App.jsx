@@ -51,11 +51,11 @@ function Header() {
   const [open, setOpen] = useState(false);
   const menuRef = useRef(null);
 
-  const links = [
+ const links = [
   ['01', 'Overview', '#overview', 'THE OPENING'],
   ['02', 'The machine', '#machine', 'ENGINEERING STUDY'],
-  ['03', 'The story', '#history', '75 YEARS OF FORMULA ONE'],
-  ['04', 'Engineering', '#engineering', 'THE PRINCIPLES'],
+  ['03', 'Engineering', '#engineering', 'THE PRINCIPLES'],
+  ['04', 'The story', '#story', '75 YEARS OF FORMULA ONE'],
   ['05', 'History', '#history', 'THE ARCHIVE'],
   ['06', 'Glossary', '#glossary', 'THE LANGUAGE'],
   ['07', 'Sources', '#sources', 'FURTHER READING']
@@ -590,10 +590,13 @@ export default function App() {
       <Header />
 
       <main>
-  <Hero />
-  <MachineSection />
-  <EngineeringSection />
-  <F1Story />
+        <Hero />
+        <MachineSection />
+        <EngineeringSection />
+        <F1Story />
+        <HistorySection />
+        <GlossarySection />
+        <SourcesSection />
       </main>
 
       <Footer />
