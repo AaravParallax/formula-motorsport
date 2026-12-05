@@ -3,7 +3,7 @@ import { ArrowDownRight, ArrowUpRight, Menu, X, Search, ChevronDown, ExternalLin
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import CarScene from './CarScene.jsx';
-import CircuitLab from './CircuitLab.jsx';
+import { createPortal } from 'react-dom';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -96,8 +96,9 @@ function Header() {
   }, [open]);
 
   const closeMenu = () => setOpen(false);
-
-  return (
+  
+return (
+  <>
     <header className="site-header">
       <a className="wordmark" href="#top" onClick={closeMenu} aria-label="Formula home">
         F<span>/</span>
@@ -118,49 +119,50 @@ function Header() {
         {open ? <X size={19} /> : <Menu size={19} />}
         <span>{open ? 'CLOSE' : 'INDEX'}</span>
       </button>
-
-      {open && (
-        <div className="menu-overlay">
-          <button
-            className="menu-backdrop"
-            onClick={closeMenu}
-            aria-label="Close navigation"
-          />
-
-          <nav className="menu-panel" ref={menuRef} aria-label="Main navigation">
-            <div className="menu-heading">
-              <span>THE FORMULA INDEX</span>
-              <span>VOL. 01 / 2026</span>
-            </div>
-
-            <div className="menu-links">
-              {links.map(([number, label, href, description]) => (
-                <a
-                  className="menu-link"
-                  href={href}
-                  key={number}
-                  onClick={closeMenu}
-                >
-                  <span className="menu-link-number">{number}</span>
-                  <span className="menu-link-main">
-                    <strong>{label}</strong>
-                    <small>{description}</small>
-                  </span>
-                  <ArrowUpRight className="menu-link-arrow" size={23} />
-                </a>
-              ))}
-            </div>
-
-            <div className="menu-footer">
-              <span>PRECISION IN EVERY DETAIL.</span>
-              <span>FORMULA / INDEPENDENT JOURNAL</span>
-            </div>
-          </nav>
-        </div>
-      )}
     </header>
-  );
-}
+
+    {open && createPortal(
+      <div className="menu-overlay">
+        <button
+          className="menu-backdrop"
+          onClick={closeMenu}
+          aria-label="Close navigation"
+        />
+
+        <nav className="menu-panel" ref={menuRef} aria-label="Main navigation">
+          <div className="menu-heading">
+            <span>THE FORMULA INDEX</span>
+            <span>VOL. 01 / 2026</span>
+          </div>
+
+          <div className="menu-links">
+            {links.map(([number, label, href, description]) => (
+              <a
+                className="menu-link"
+                href={href}
+                key={number}
+                onClick={closeMenu}
+              >
+                <span className="menu-link-number">{number}</span>
+                <span className="menu-link-main">
+                  <strong>{label}</strong>
+                  <small>{description}</small>
+                </span>
+                <ArrowUpRight className="menu-link-arrow" size={23} />
+              </a>
+            ))}
+          </div>
+
+          <div className="menu-footer">
+            <span>PRECISION IN EVERY DETAIL.</span>
+            <span>FORMULA / INDEPENDENT JOURNAL</span>
+          </div>
+        </nav>
+      </div>,
+      document.body
+    )}
+  </>
+);
 
 function Hero() {
   const titleRef = useRef(null);
