@@ -543,6 +543,118 @@ function StrategyLab() {
 }
 
 
+function PracticalVault() {
+  const [selected, setSelected] = useState(null);
+
+  const practicals = [
+    { id: '01', name: 'Practical 01', file: null },
+    { id: '02', name: 'Practical 02', file: null },
+    { id: '03', name: 'Practical 03', file: null },
+    { id: '04', name: 'Practical 04', file: null }
+  ];
+
+  const [visitor, setVisitor] = useState('');
+
+  const emailSubject = `Practical code request — ${selected?.name || ''}`;
+
+  const emailBody =
+    `Aarav,\n\n` +
+    `Please, I'm begging you. Release the practical code. 😭\n\n` +
+    `Practical: ${selected?.name || ''}\n` +
+    `Name: ${visitor}\n\n` +
+    `I have officially exhausted my patience. Thanks!`;
+
+  const emailLink =
+    `mailto:aarav09.stmary@gmail.com?subject=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(emailBody)}`;
+
+  return (
+    <section className="practical-vault section-pad" id="practical-vault">
+      <div className="section-head">
+        <SectionLabel number="07">THE PRACTICAL VAULT</SectionLabel>
+        <p className="section-aside">
+          A dedicated archive for practical work.
+        </p>
+      </div>
+
+      <div className="vault-heading">
+        <span className="eyebrow">PRIVATE PADDOCK / ACADEMIC ARCHIVE</span>
+        <h2>Work deserves<br /><em>its own archive.</em></h2>
+        <p>
+          Select a practical to view its output or request its code.
+        </p>
+      </div>
+
+      <div className="vault-list">
+        {practicals.map(item => (
+          <article className="vault-row" key={item.id}>
+            <span className="vault-number">{item.id}</span>
+            <div className="vault-info">
+              <h3>{item.name}</h3>
+              <span>HTML PRACTICAL / OUTPUT ARCHIVE</span>
+            </div>
+            <button onClick={() => setSelected(item)}>
+              SELECT <ArrowUpRight size={15} />
+            </button>
+          </article>
+        ))}
+      </div>
+
+      {selected && (
+        <div className="vault-detail">
+          <button
+            className="vault-close"
+            onClick={() => setSelected(null)}
+          >
+            CLOSE ×
+          </button>
+
+          <span className="eyebrow">SELECTED / {selected.id}</span>
+          <h3>{selected.name}</h3>
+
+          {selected.file ? (
+            <iframe
+              title={selected.name}
+              src={selected.file}
+              className="practical-frame"
+            />
+          ) : (
+            <div className="vault-placeholder">
+              <span>OUTPUT NOT CONNECTED</span>
+              <p>
+                This practical's HTML file hasn't been added to the
+                website yet. It will appear here once connected.
+              </p>
+            </div>
+          )}
+
+          <div className="vault-request">
+            <h4>Need the practical code?</h4>
+            <input
+              value={visitor}
+              onChange={e => setVisitor(e.target.value)}
+              placeholder="Your name"
+              aria-label="Your name"
+            />
+
+            <a
+              href={emailLink}
+              className="paddock-email-button"
+              onClick={e => {
+                if (!visitor.trim()) {
+                  e.preventDefault();
+                  alert('Enter your name first.');
+                }
+              }}
+            >
+              REQUEST PRACTICAL CODE ↗
+            </a>
+          </div>
+        </div>
+      )}
+    </section>
+  );
+}
+
 function HistorySection() {
   const [expanded, setExpanded] = useState(0);
   return <section className="history-section section-pad" id="history">
