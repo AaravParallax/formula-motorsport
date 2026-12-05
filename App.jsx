@@ -53,11 +53,10 @@ function Header() {
   const links = [
   ['01', 'Overview', '#overview', 'THE OPENING'],
   ['02', 'The machine', '#machine', 'ENGINEERING STUDY'],
-  ['03', 'Circuit Lab', '#circuit-lab', 'TRACK INTELLIGENCE'],
-  ['04', 'Engineering', '#engineering', 'THE PRINCIPLES'],
-  ['05', 'History', '#history', 'THE ARCHIVE'],
-  ['06', 'Glossary', '#glossary', 'THE LANGUAGE'],
-  ['07', 'Sources', '#sources', 'FURTHER READING']
+  ['03', 'Engineering', '#engineering', 'THE PRINCIPLES'],
+  ['04', 'History', '#history', 'THE ARCHIVE'],
+  ['05', 'Glossary', '#glossary', 'THE LANGUAGE'],
+  ['06', 'Sources', '#sources', 'FURTHER READING']
 ];
 
   useEffect(() => {
@@ -590,7 +589,6 @@ export default function App() {
       <main>
   <Hero />
   <MachineSection />
-  <CircuitLab />
   <EngineeringSection />
       </main>
 
