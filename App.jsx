@@ -4,6 +4,7 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import CarScene from './CarScene.jsx';
 import { createPortal } from 'react-dom';
+import F1Story from './F1Story.jsx';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -53,10 +54,11 @@ function Header() {
   const links = [
   ['01', 'Overview', '#overview', 'THE OPENING'],
   ['02', 'The machine', '#machine', 'ENGINEERING STUDY'],
-  ['03', 'Engineering', '#engineering', 'THE PRINCIPLES'],
-  ['04', 'History', '#history', 'THE ARCHIVE'],
-  ['05', 'Glossary', '#glossary', 'THE LANGUAGE'],
-  ['06', 'Sources', '#sources', 'FURTHER READING']
+  ['03', 'The story', '#history', '75 YEARS OF FORMULA ONE'],
+  ['04', 'Engineering', '#engineering', 'THE PRINCIPLES'],
+  ['05', 'History', '#history', 'THE ARCHIVE'],
+  ['06', 'Glossary', '#glossary', 'THE LANGUAGE'],
+  ['07', 'Sources', '#sources', 'FURTHER READING']
 ];
 
   useEffect(() => {
@@ -162,6 +164,7 @@ return (
     )}
   </>
 );
+}
 
 function Hero() {
   const titleRef = useRef(null);
@@ -590,6 +593,7 @@ export default function App() {
   <Hero />
   <MachineSection />
   <EngineeringSection />
+  <F1Story />
       </main>
 
       <Footer />
