@@ -89,7 +89,7 @@ export default function F1Story() {
   const chapter = chapters[active];
 
   return (
-    <section className="f1-story" id="history" ref={sectionRef} aria-label="A visual history of Formula One">
+    <section className="f1-story" id="story" ref={sectionRef} aria-label="A visual history of Formula One">
       <div className="f1-story-sticky">
         <div className="f1-story-images" aria-hidden="true">
           {chapters.map((item, index) => (
