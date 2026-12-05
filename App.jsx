@@ -375,6 +375,173 @@ function EngineeringSection() {
   </section>;
 }
 
+
+function StrategyLab() {
+  const [laps, setLaps] = useState(30);
+  const [degradation, setDegradation] = useState(0.12);
+  const [pitLoss, setPitLoss] = useState(22);
+  const [pace, setPace] = useState(90);
+
+  const oneStop = pace * laps +
+    (degradation * laps * (laps - 1)) / 2 +
+    pitLoss;
+
+  const firstStint = Math.floor(laps / 2);
+  const secondStint = laps - firstStint;
+
+  const twoStop =
+    pace * laps +
+    (degradation * firstStint * (firstStint - 1)) / 2 +
+    (degradation * secondStint * (secondStint - 1)) / 2 +
+    pitLoss * 2;
+
+  const difference = Math.abs(oneStop - twoStop);
+  const faster = oneStop < twoStop ? 'ONE-STOP' : 'TWO-STOP';
+
+  const format = (seconds) => {
+    const mins = Math.floor(seconds / 60);
+    const secs = (seconds % 60).toFixed(1);
+    return `${mins}:${secs.padStart(4, '0')}`;
+  };
+
+  return (
+    <section className="strategy-lab section-pad" id="strategy">
+      <div className="section-head">
+        <SectionLabel number="06">THE STRATEGY LAB</SectionLabel>
+        <p className="section-aside">
+          Change the variables. Study the trade-offs.
+        </p>
+      </div>
+
+      <div className="strategy-heading">
+        <div>
+          <span className="eyebrow">RACE ENGINEERING / INTERACTIVE MODEL</span>
+          <h2>Every second<br /><em>has a cost.</em></h2>
+        </div>
+        <p>
+          A simplified mathematical model comparing two pit-stop
+          approaches. Real race strategy also depends on traffic,
+          tyre compounds, weather, safety cars and many other factors.
+        </p>
+      </div>
+
+      <div className="strategy-layout">
+        <div className="strategy-controls">
+          <label>
+            <span>RACE DISTANCE</span>
+            <strong>{laps} LAPS</strong>
+          </label>
+          <input
+            type="range"
+            min="10"
+            max="70"
+            step="5"
+            value={laps}
+            onChange={e => setLaps(Number(e.target.value))}
+          />
+
+          <label>
+            <span>BASE LAP TIME</span>
+            <strong>{pace.toFixed(1)} SEC</strong>
+          </label>
+          <input
+            type="range"
+            min="70"
+            max="120"
+            step="0.5"
+            value={pace}
+            onChange={e => setPace(Number(e.target.value))}
+          />
+
+          <label>
+            <span>TYRE DEGRADATION</span>
+            <strong>{degradation.toFixed(2)} SEC / LAP</strong>
+          </label>
+          <input
+            type="range"
+            min="0.02"
+            max="0.30"
+            step="0.01"
+            value={degradation}
+            onChange={e => setDegradation(Number(e.target.value))}
+          />
+
+          <label>
+            <span>PIT-LANE TIME LOSS</span>
+            <strong>{pitLoss} SEC</strong>
+          </label>
+          <input
+            type="range"
+            min="12"
+            max="35"
+            step="1"
+            value={pitLoss}
+            onChange={e => setPitLoss(Number(e.target.value))}
+          />
+
+          <button
+            className="strategy-reset"
+            onClick={() => {
+              setLaps(30);
+              setDegradation(0.12);
+              setPitLoss(22);
+              setPace(90);
+            }}
+          >
+            RESET PARAMETERS ↺
+          </button>
+        </div>
+
+        <div className="strategy-results">
+          <div className="strategy-result-top">
+            <span>MODEL OUTPUT / 01</span>
+            <span>ILLUSTRATIVE ONLY</span>
+          </div>
+
+          <div className="strategy-winner">
+            <span>LOWER ESTIMATED TOTAL</span>
+            <h3>{faster}</h3>
+            <p>
+              Estimated advantage: {difference.toFixed(1)} seconds
+            </p>
+          </div>
+
+          <div className="strategy-comparison">
+            <div>
+              <span>ONE-STOP</span>
+              <strong>{format(oneStop)}</strong>
+              <small>1 pit stop</small>
+            </div>
+            <div>
+              <span>TWO-STOP</span>
+              <strong>{format(twoStop)}</strong>
+              <small>2 pit stops</small>
+            </div>
+          </div>
+
+          <div className="strategy-stint">
+            <span>ILLUSTRATIVE TWO-STOP STINTS</span>
+            <div>
+              <i style={{ flex: firstStint }} />
+              <i style={{ flex: secondStint }} />
+            </div>
+            <small>
+              {firstStint} laps / {secondStint} laps
+            </small>
+          </div>
+
+          <p className="strategy-note">
+            The model assumes a simple linear increase in lap time
+            from tyre degradation. It does not represent an actual
+            Formula 1 team's strategy software.
+          </p>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+
 function HistorySection() {
   const [expanded, setExpanded] = useState(0);
   return <section className="history-section section-pad" id="history">
